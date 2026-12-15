@@ -60,7 +60,7 @@ public class BorrowerResponse {
         return borrowerBirthday;
     }
 
-    public Character getBorrowerGender() {
+    public String getBorrowerGender() {
 
         return borrowerGender;
     }

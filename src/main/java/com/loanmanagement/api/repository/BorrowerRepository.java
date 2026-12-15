@@ -12,7 +12,10 @@ import java.util.List;
 // MAIN CLASS ===== //
 public interface BorrowerRepository {
 
+    // GET METHODS ===== //
     List<BorrowerResponse> getAllBorrowers();
-
     BorrowerResponse getBorrowerById(Integer borrowerId);
+
+    // POST METHODS ===== //
+    Integer insertBorrower(BorrowerResponse borrowerResponse);
 }

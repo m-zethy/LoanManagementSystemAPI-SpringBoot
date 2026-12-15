@@ -11,13 +11,14 @@ import java.util.List;
 
 
 // IMPORT SRPING LIBRARY ===== //
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 
 // MAIN CLASS ===== //
 @RestController
+@RequestMapping("/api/borrowers")
 public class BorrowerController {
 
     // VARIABLES ===== //
@@ -29,7 +30,7 @@ public class BorrowerController {
     }
 
     // METHODS ===== //
-    @GetMapping("/api/borrowers")
+    @GetMapping
     public List<BorrowerResponse> getAllBorrowers() {
 
         return borrowerService.getAllBorrowers();
@@ -39,5 +40,13 @@ public class BorrowerController {
     public BorrowerResponse getBorrowerById(@PathVariable Integer borrowerId) {
 
         return borrowerService.getBorrowerById(borrowerId);
+    }
+
+    @PostMapping
+    public ResponseEntity<BorrowerResponse> insertBorrower(@RequestBody BorrowerResponse borrowerResponse) {
+
+        BorrowerResponse borrowerInserted = borrowerService.insertBorrower(borrowerResponse);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(borrowerInserted);
     }
 }

@@ -50,4 +50,12 @@ public class BorrowerServiceImp implements BorrowerService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Borrower not found.");
         }
     }
+
+    @Override
+    public BorrowerResponse insertBorrower(BorrowerResponse borrowerResponse) {
+
+        Integer borrowerId = borrowerRepository.insertBorrower(borrowerResponse);
+
+        return borrowerRepository.getBorrowerById(borrowerId);
+    }
 }
