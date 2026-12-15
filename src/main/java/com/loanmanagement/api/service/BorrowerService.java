@@ -24,4 +24,7 @@ public interface BorrowerService {
 
     // PATCH METHODS ===== //
     BorrowerResponse patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
+
+    // DELETE METHODS ===== //
+    void deleteBorrower(Integer borrowerId);
 }

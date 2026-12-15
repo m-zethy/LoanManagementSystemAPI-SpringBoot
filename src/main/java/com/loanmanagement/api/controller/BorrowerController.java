@@ -10,7 +10,7 @@ import com.loanmanagement.api.service.BorrowerService;
 import java.util.List;
 
 
-// IMPORT SRPING LIBRARY ===== //
+// IMPORT SPRING LIBRARY ===== //
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -64,5 +64,13 @@ public class BorrowerController {
         BorrowerResponse borrowerPatched = borrowerService.patchBorrower(borrowerResponse, borrowerId);
 
         return ResponseEntity.status(HttpStatus.OK).body(borrowerPatched);
+    }
+
+    @DeleteMapping("/{borrowerId}")
+    public ResponseEntity<Void> deleteBorrower(@PathVariable Integer borrowerId) {
+
+        borrowerService.deleteBorrower(borrowerId);
+
+        return ResponseEntity.noContent().build();
     }
 }

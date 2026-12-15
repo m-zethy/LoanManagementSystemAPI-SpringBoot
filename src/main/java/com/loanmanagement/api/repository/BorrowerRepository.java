@@ -24,4 +24,7 @@ public interface BorrowerRepository {
 
     // PATCH METHODS ===== //
     Integer patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
+
+    // DELETE METHODS ===== //
+    Integer deleteBorrower(Integer borrowerId);
 }

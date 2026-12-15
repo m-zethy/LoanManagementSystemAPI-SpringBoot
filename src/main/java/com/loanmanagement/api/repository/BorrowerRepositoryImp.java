@@ -17,10 +17,12 @@ import java.sql.Statement;
 import com.loanmanagement.api.dto.BorrowerResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 
 
@@ -220,5 +222,16 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                 """.formatted(placeholder);
 
         return jdbcTemplate.update(sql, valuesParameters.toArray());
+    }
+
+    @Override
+    public Integer deleteBorrower(Integer borrowerId) {
+
+        String sql = """
+                DELETE FROM borrowers
+                WHERE borrowerID = ?
+                """;
+
+        return jdbcTemplate.update(sql, borrowerId);
     }
 }
