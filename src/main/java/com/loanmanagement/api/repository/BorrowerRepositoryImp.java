@@ -48,4 +48,32 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
 
         return allBorrowers;
     }
+
+    @Override
+    public BorrowerResponse getBorrowerById(Integer borrowerId) {
+
+        String sql = "SELECT * FROM borrowers WHERE borrowerID = ?";
+
+        BorrowerResponse borrower = jdbcTemplate.queryForObject(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new BorrowerResponse(
+                            rs.getInt("borrowerID"),
+                            rs.getString("borrowerName"),
+                            rs.getDate("borrowerBirthday").toLocalDate(),
+                            rs.getString("borrowerGender").charAt(0),
+                            rs.getString("borrowerAddress"),
+                            rs.getString("borrowerPhoneNo"),
+                            rs.getString("borrowerEmailAddress"),
+                            rs.getString("borrowerStatus"),
+                            rs.getTimestamp("borrowerDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("borrowerLatestUpdate").toLocalDateTime()
+                    );
+                },
+                borrowerId
+        );
+
+        return borrower;
+    }
 }

@@ -14,4 +14,6 @@ public interface BorrowerService {
 
     // METHODS ===== //
     List<BorrowerResponse> getAllBorrowers();
+
+    BorrowerResponse getBorrowerById(Integer borrowerId);
 }

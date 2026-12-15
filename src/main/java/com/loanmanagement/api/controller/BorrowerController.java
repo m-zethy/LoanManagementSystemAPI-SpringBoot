@@ -11,6 +11,7 @@ import java.util.List;
 
 
 // IMPORT SRPING LIBRARY ===== //
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -29,8 +30,14 @@ public class BorrowerController {
 
     // METHODS ===== //
     @GetMapping("/api/borrowers")
-    public List<BorrowerResponse> getBorrower() {
+    public List<BorrowerResponse> getAllBorrowers() {
 
         return borrowerService.getAllBorrowers();
+    }
+
+    @GetMapping("/{borrowerId}")
+    public BorrowerResponse getBorrowerById(@PathVariable Integer borrowerId) {
+
+        return borrowerService.getBorrowerById(borrowerId);
     }
 }

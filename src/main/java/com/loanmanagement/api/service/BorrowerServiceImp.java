@@ -3,6 +3,7 @@ package com.loanmanagement.api.service;
 
 // IMPORT PACKAGES ===== //
 import com.loanmanagement.api.dto.BorrowerResponse;
+import com.loanmanagement.api.repository.BorrowerRepository;
 
 
 // IMPORT JAVA LIBRARY ===== //
@@ -10,7 +11,9 @@ import java.util.List;
 
 
 // IMPORT SPRING LIBRARY ===== //
-import com.loanmanagement.api.repository.BorrowerRepository;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.stereotype.Service;
 
 
@@ -34,5 +37,17 @@ public class BorrowerServiceImp implements BorrowerService {
     public List<BorrowerResponse> getAllBorrowers() {
 
         return borrowerRepository.getAllBorrowers();
+    }
+
+    @Override
+    public BorrowerResponse getBorrowerById(Integer borrowerId) {
+
+        try {
+
+            return borrowerRepository.getBorrowerById(borrowerId);
+        } catch (EmptyResultDataAccessException e) {
+
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Borrower not found.");
+        }
     }
 }

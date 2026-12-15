@@ -13,4 +13,6 @@ import java.util.List;
 public interface BorrowerRepository {
 
     List<BorrowerResponse> getAllBorrowers();
+
+    BorrowerResponse getBorrowerById(Integer borrowerId);
 }
