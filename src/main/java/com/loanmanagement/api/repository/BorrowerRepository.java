@@ -21,4 +21,7 @@ public interface BorrowerRepository {
 
     // PUT METHODS ===== //
     Integer updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
+
+    // PATCH METHODS ===== //
+    Integer patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
 }

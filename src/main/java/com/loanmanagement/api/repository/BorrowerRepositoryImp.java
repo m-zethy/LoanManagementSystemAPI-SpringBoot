@@ -2,7 +2,9 @@ package com.loanmanagement.api.repository;
 
 
 // IMPORT JAVA LIBRARY ===== //
+import java.util.Collection;
 import java.util.List;
+import java.util.ArrayList;
 
 
 // IMPORT SQL LIBRARY ===== //
@@ -13,11 +15,13 @@ import java.sql.Statement;
 
 // IMPORT SPRING LIBRARY ===== //
 import com.loanmanagement.api.dto.BorrowerResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.server.ResponseStatusException;
 
 
 // MAIN CLASS ===== //
@@ -112,7 +116,7 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
 
             pstmt.setString(1, borrowerResponse.getBorrowerName());
             pstmt.setDate(2, Date.valueOf(borrowerResponse.getBorrowerBirthday()));
-            pstmt.setString(3, borrowerResponse.getBorrowerGender());
+            pstmt.setString(3, borrowerResponse.getBorrowerGender().toString());
             pstmt.setString(4, borrowerResponse.getBorrowerAddress());
             pstmt.setString(5, borrowerResponse.getBorrowerPhoneNo());
             pstmt.setString(6, borrowerResponse.getBorrowerEmailAddress());
@@ -150,5 +154,71 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                 borrowerResponse.getBorrowerStatus(),
                 borrowerId
         );
+    }
+
+    @Override
+    public Integer patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+
+        List<String> chosenFields = new ArrayList<>();
+        List<Object> valuesParameters = new ArrayList<>();
+
+        if (borrowerResponse.getBorrowerName() != null) {
+
+            chosenFields.add("borrowerName = ?");
+            valuesParameters.add(borrowerResponse.getBorrowerName());
+        }
+
+        if (borrowerResponse.getBorrowerBirthday() != null) {
+
+            chosenFields.add("borrowerBirthday = ?");
+            valuesParameters.add(Date.valueOf(borrowerResponse.getBorrowerBirthday()));
+        }
+
+        if (borrowerResponse.getBorrowerGender() != null) {
+
+            chosenFields.add("borrowerGender = ?");
+            valuesParameters.add(borrowerResponse.getBorrowerGender());
+        }
+
+        if (borrowerResponse.getBorrowerAddress() != null) {
+
+            chosenFields.add("borrowerAddress = ?");
+            valuesParameters.add(borrowerResponse.getBorrowerAddress());
+        }
+
+        if (borrowerResponse.getBorrowerPhoneNo() != null) {
+
+            chosenFields.add("borrowerPhoneNo = ?");
+            valuesParameters.add(borrowerResponse.getBorrowerPhoneNo());
+        }
+
+        if (borrowerResponse.getBorrowerEmailAddress() != null) {
+
+            chosenFields.add("borrowerEmailAddress = ?");
+            valuesParameters.add(borrowerResponse.getBorrowerEmailAddress());
+        }
+
+        if (borrowerResponse.getBorrowerStatus() != null) {
+
+            chosenFields.add("borrowerStatus = ?");
+            valuesParameters.add(borrowerResponse.getBorrowerStatus());
+        }
+
+        if (chosenFields.isEmpty()) {
+
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No fields provided for the update.");
+        }
+
+        valuesParameters.add(borrowerId);
+
+        String placeholder = String.join(", ", chosenFields);
+
+        String sql = """
+                UPDATE borrowers
+                SET %s
+                WHERE borrowerId = ?
+                """.formatted(placeholder);
+
+        return jdbcTemplate.update(sql, valuesParameters.toArray());
     }
 }

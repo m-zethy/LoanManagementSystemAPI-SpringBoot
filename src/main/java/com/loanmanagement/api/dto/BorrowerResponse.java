@@ -4,6 +4,8 @@ package com.loanmanagement.api.dto;
 // IMPORT JAVA LIBRARY ===== //
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.ArrayList;
 
 
 // MAIN CLASS ===== //
@@ -19,6 +21,8 @@ public class BorrowerResponse {
     private String borrowerStatus;
     private LocalDateTime borrowerDateOfCreation;
     private LocalDateTime borrowerLatestUpdate;
+
+    public BorrowerResponse() {}
 
     public BorrowerResponse(
             Integer borrowerId,
@@ -50,9 +54,19 @@ public class BorrowerResponse {
         return borrowerId;
     }
 
+    public void setBorrowerId(Integer borrowerId) {
+
+        this.borrowerId = borrowerId;
+    }
+
     public String getBorrowerName() {
 
         return borrowerName;
+    }
+
+    public void setBorrowerName(String borrowerName) {
+
+        this.borrowerName = borrowerName;
     }
 
     public LocalDate getBorrowerBirthday() {
@@ -60,9 +74,19 @@ public class BorrowerResponse {
         return borrowerBirthday;
     }
 
-    public String getBorrowerGender() {
+    public void setBorrowerBirthday(LocalDate borrowerBirthday) {
+
+        this.borrowerBirthday = borrowerBirthday;
+    }
+
+    public Character getBorrowerGender() {
 
         return borrowerGender;
+    }
+
+    public void setBorrowerGender(Character borrowerGender) {
+
+        this.borrowerGender = borrowerGender;
     }
 
     public String getBorrowerAddress() {
@@ -70,9 +94,19 @@ public class BorrowerResponse {
         return borrowerAddress;
     }
 
+    public void setBorrowerAddress(String borrowerAddress) {
+
+        this.borrowerAddress = borrowerAddress;
+    }
+
     public String getBorrowerPhoneNo() {
 
         return borrowerPhoneNo;
+    }
+
+    public void setBorrowerPhoneNo(String borrowerPhoneNo) {
+
+        this.borrowerPhoneNo = borrowerPhoneNo;
     }
 
     public String getBorrowerEmailAddress() {
@@ -80,9 +114,19 @@ public class BorrowerResponse {
         return borrowerEmailAddress;
     }
 
+    public void setBorrowerEmailAddress(String borrowerEmailAddress) {
+
+        this.borrowerEmailAddress = borrowerEmailAddress;
+    }
+
     public String getBorrowerStatus() {
 
         return borrowerStatus;
+    }
+
+    public void setBorrowerStatus(String borrowerStatus) {
+
+        this.borrowerStatus = borrowerStatus;
     }
 
     public LocalDateTime getBorrowerDateOfCreation() {
@@ -90,8 +134,18 @@ public class BorrowerResponse {
         return borrowerDateOfCreation;
     }
 
+    public void setBorrowerDateOfCreation(LocalDateTime borrowerDateOfCreation) {
+
+        this.borrowerDateOfCreation = borrowerDateOfCreation;
+    }
+
     public LocalDateTime getBorrowerLatestUpdate() {
 
         return borrowerLatestUpdate;
+    }
+
+    public void setBorrowerLatestUpdate(LocalDateTime borrowerLatestUpdate) {
+
+        this.borrowerLatestUpdate = borrowerLatestUpdate;
     }
 }

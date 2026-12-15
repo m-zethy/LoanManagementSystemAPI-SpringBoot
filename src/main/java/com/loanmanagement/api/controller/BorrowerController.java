@@ -57,4 +57,12 @@ public class BorrowerController {
 
         return ResponseEntity.status(HttpStatus.OK).body(borrowerUpdated);
     }
+
+    @PatchMapping("/{borrowerId}")
+    public ResponseEntity<BorrowerResponse> patchBorrower(@RequestBody BorrowerResponse borrowerResponse, @PathVariable Integer borrowerId) {
+
+        BorrowerResponse borrowerPatched = borrowerService.patchBorrower(borrowerResponse, borrowerId);
+
+        return ResponseEntity.status(HttpStatus.OK).body(borrowerPatched);
+    }
 }
