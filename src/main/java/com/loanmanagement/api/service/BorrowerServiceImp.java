@@ -10,6 +10,7 @@ import java.util.List;
 
 
 // IMPORT SPRING LIBRARY ===== //
+import com.loanmanagement.api.repository.BorrowerRepository;
 import org.springframework.stereotype.Service;
 
 
@@ -17,14 +18,21 @@ import org.springframework.stereotype.Service;
 @Service
 public class BorrowerServiceImp implements BorrowerService {
 
+    // VARIABLES ===== //
+    private final BorrowerRepository borrowerRepository;
+
+
+    // CONSTRUCTOR ===== //
+    public BorrowerServiceImp(BorrowerRepository borrowerRepository) {
+
+        this.borrowerRepository = borrowerRepository;
+    }
+
 
     // METHODS ===== //
     @Override
-    public List<BorrowerResponse> getBorrowerMessage() {
-        return List.of(
-                new BorrowerResponse(1, "John", "Doe", "john@example.com"),
-                new BorrowerResponse(2, "Matt", "Zack", "matt@example.com"),
-                new BorrowerResponse(3, "Shiela", "Mira", "shiela@example.com")
-        );
+    public List<BorrowerResponse> getAllBorrowers() {
+
+        return borrowerRepository.getAllBorrowers();
     }
 }

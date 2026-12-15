@@ -13,5 +13,5 @@ import java.util.List;
 public interface BorrowerService {
 
     // METHODS ===== //
-    List<BorrowerResponse> getBorrowerMessage();
+    List<BorrowerResponse> getAllBorrowers();
 }

@@ -31,6 +31,6 @@ public class BorrowerController {
     @GetMapping("/api/borrowers")
     public List<BorrowerResponse> getBorrower() {
 
-        return borrowerService.getBorrowerMessage();
+        return borrowerService.getAllBorrowers();
     }
 }
