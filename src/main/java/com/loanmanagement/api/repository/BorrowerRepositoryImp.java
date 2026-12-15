@@ -96,8 +96,9 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                     borrowerGender,
                     borrowerAddress,
                     borrowerPhoneNo,
-                    borrowerEmailAddress
-                ) VALUES (?, ?, ?, ?, ?, ?)
+                    borrowerEmailAddress,
+                    borrowerStatus                  
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -115,12 +116,39 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
             pstmt.setString(4, borrowerResponse.getBorrowerAddress());
             pstmt.setString(5, borrowerResponse.getBorrowerPhoneNo());
             pstmt.setString(6, borrowerResponse.getBorrowerEmailAddress());
+            pstmt.setString(7, borrowerResponse.getBorrowerStatus());
 
             return pstmt;
         }, keyHolder);
 
-        Integer borrowerId = keyHolder.getKey().intValue();
+        return keyHolder.getKey().intValue();
+    }
 
-        return borrowerId;
+    @Override
+    public Integer updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+
+        String sql = """
+                UPDATE borrowers
+                SET borrowerName = ?,
+                    borrowerBirthday = ?,
+                    borrowerGender = ?,
+                    borrowerAddress = ?,
+                    borrowerPhoneNo = ?,
+                    borrowerEmailAddress = ?,
+                    borrowerStatus = ?
+                WHERE borrowerID = ?    
+                """;
+
+        return jdbcTemplate.update(
+                sql,
+                borrowerResponse.getBorrowerName(),
+                Date.valueOf(borrowerResponse.getBorrowerBirthday()),
+                borrowerResponse.getBorrowerGender(),
+                borrowerResponse.getBorrowerAddress(),
+                borrowerResponse.getBorrowerPhoneNo(),
+                borrowerResponse.getBorrowerEmailAddress(),
+                borrowerResponse.getBorrowerStatus(),
+                borrowerId
+        );
     }
 }

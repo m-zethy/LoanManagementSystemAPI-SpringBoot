@@ -18,4 +18,7 @@ public interface BorrowerRepository {
 
     // POST METHODS ===== //
     Integer insertBorrower(BorrowerResponse borrowerResponse);
+
+    // PUT METHODS ===== //
+    Integer updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
 }

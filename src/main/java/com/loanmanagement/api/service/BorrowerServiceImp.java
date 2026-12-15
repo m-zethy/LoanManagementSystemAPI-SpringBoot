@@ -58,4 +58,17 @@ public class BorrowerServiceImp implements BorrowerService {
 
         return borrowerRepository.getBorrowerById(borrowerId);
     }
+
+    @Override
+    public BorrowerResponse updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+
+        Integer rowsAffected = borrowerRepository.updateBorrower(borrowerResponse, borrowerId);
+
+        if (rowsAffected == 0) {
+
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Borrower not found.");
+        }
+
+        return borrowerRepository.getBorrowerById(borrowerId);
+    }
 }

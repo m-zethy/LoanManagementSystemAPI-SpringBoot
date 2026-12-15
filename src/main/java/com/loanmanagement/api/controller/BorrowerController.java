@@ -49,4 +49,12 @@ public class BorrowerController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(borrowerInserted);
     }
+
+    @PutMapping("/{borrowerId}")
+    public ResponseEntity<BorrowerResponse> updateBorrower(@RequestBody BorrowerResponse borrowerResponse, @PathVariable Integer borrowerId) {
+
+        BorrowerResponse borrowerUpdated = borrowerService.updateBorrower(borrowerResponse, borrowerId);
+
+        return ResponseEntity.status(HttpStatus.OK).body(borrowerUpdated);
+    }
 }
