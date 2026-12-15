@@ -33,9 +33,15 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
 
                     return new BorrowerResponse(
                             rs.getInt("borrowerID"),
-                            rs.getString("borrowerName").trim().split("\\s+")[0],
-                            rs.getString("borrowerName").trim().split("\\s+")[1],
-                            rs.getString("borrowerEmailAddress")
+                            rs.getString("borrowerName"),
+                            rs.getDate("borrowerBirthday").toLocalDate(),
+                            rs.getString("borrowerGender").charAt(0),
+                            rs.getString("borrowerAddress"),
+                            rs.getString("borrowerPhoneNo"),
+                            rs.getString("borrowerEmailAddress"),
+                            rs.getString("borrowerStatus"),
+                            rs.getTimestamp("borrowerDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("borrowerLatestUpdate").toLocalDateTime()
                     );
                 }
         );
