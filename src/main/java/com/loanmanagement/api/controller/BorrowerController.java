@@ -71,6 +71,6 @@ public class BorrowerController {
 
         borrowerService.deleteBorrower(borrowerId);
 
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

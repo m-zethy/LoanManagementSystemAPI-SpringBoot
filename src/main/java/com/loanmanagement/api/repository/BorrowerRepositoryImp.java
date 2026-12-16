@@ -16,13 +16,10 @@ import java.sql.Statement;
 // IMPORT SPRING LIBRARY ===== //
 import com.loanmanagement.api.dto.BorrowerResponse;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 
 
@@ -141,7 +138,8 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                     borrowerAddress = ?,
                     borrowerPhoneNo = ?,
                     borrowerEmailAddress = ?,
-                    borrowerStatus = ?
+                    borrowerStatus = ?,
+                    borrowerLatestUpdate = CURRENT_TIMESTAMP
                 WHERE borrowerID = ?    
                 """;
 

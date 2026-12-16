@@ -4,8 +4,6 @@ package com.loanmanagement.api.dto;
 // IMPORT JAVA LIBRARY ===== //
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.ArrayList;
 
 
 // MAIN CLASS ===== //
