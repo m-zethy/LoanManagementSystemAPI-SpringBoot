@@ -4,14 +4,17 @@ package com.loanmanagement.api.service;
 // IMPORT PACKAGES ===== //
 import com.loanmanagement.api.dto.LoanResponse;
 import com.loanmanagement.api.repository.LoanRepository;
-import org.springframework.dao.EmptyResultDataAccessException;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 
 // IMPORT JAVA LIBRARY ===== //
 import java.util.List;
+
+
+// IMPORT SPRING LIBRARY ===== //
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 
 // MAIN CLASS ===== //

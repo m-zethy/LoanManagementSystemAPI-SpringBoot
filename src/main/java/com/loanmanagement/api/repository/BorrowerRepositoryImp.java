@@ -209,6 +209,7 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No fields provided for the update.");
         }
 
+        chosenFields.add("borrowerLatestUpdate = CURRENT_TIMESTAMP");
         valuesParameters.add(borrowerId);
 
         String placeholder = String.join(", ", chosenFields);

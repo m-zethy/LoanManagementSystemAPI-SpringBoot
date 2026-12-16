@@ -200,6 +200,7 @@ public class LoanRepositoryImp implements LoanRepository {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No fields provided for the update.");
         }
 
+        chosenFields.add("loanLatestUpdate = CURRENT_TIMESTAMP");
         valuesParameters.add(loanId);
 
         String placeholder = String.join(", ", chosenFields);
