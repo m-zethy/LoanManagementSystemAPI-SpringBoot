@@ -2,6 +2,9 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.LoanPostRequest;
+import com.loanmanagement.api.dto.LoanPutRequest;
+import com.loanmanagement.api.dto.LoanPatchRequest;
 import com.loanmanagement.api.dto.LoanResponse;
 
 
@@ -17,13 +20,13 @@ public interface LoanService {
     LoanResponse getLoanById(Integer loanId);
 
     // POST METHODS ===== //
-    LoanResponse insertLoan(LoanResponse loanResponse);
+    LoanResponse insertLoan(LoanPostRequest loanRequest);
 
     // PUT METHODS ===== //
-    LoanResponse updateLoan(LoanResponse loanResponse, Integer loanId);
+    LoanResponse updateLoan(LoanPutRequest loanRequest, Integer loanId);
 
     // PATCH METHODS ===== //
-    LoanResponse patchLoan(LoanResponse loanResponse, Integer loanId);
+    LoanResponse patchLoan(LoanPatchRequest loanRequest, Integer loanId);
 
     // DELETE METHODS ===== //
     void deleteLoan(Integer loanId);

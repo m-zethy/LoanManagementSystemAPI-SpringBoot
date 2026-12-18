@@ -2,6 +2,9 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.LoanPostRequest;
+import com.loanmanagement.api.dto.LoanPutRequest;
+import com.loanmanagement.api.dto.LoanPatchRequest;
 import com.loanmanagement.api.dto.LoanResponse;
 import com.loanmanagement.api.repository.LoanRepository;
 
@@ -52,17 +55,17 @@ public class LoanServiceImp implements LoanService {
     }
 
     @Override
-    public LoanResponse insertLoan(LoanResponse loanResponse) {
+    public LoanResponse insertLoan(LoanPostRequest loanRequest) {
 
-        Integer loanInserted = loanRepository.insertLoan(loanResponse);
+        Integer loanInserted = loanRepository.insertLoan(loanRequest);
 
         return loanRepository.getLoanById(loanInserted);
     }
 
     @Override
-    public LoanResponse updateLoan(LoanResponse loanResponse, Integer loanId) {
+    public LoanResponse updateLoan(LoanPutRequest loanRequest, Integer loanId) {
 
-        Integer loanUpdated = loanRepository.updateLoan(loanResponse, loanId);
+        Integer loanUpdated = loanRepository.updateLoan(loanRequest, loanId);
 
         if (loanUpdated == 0) {
 
@@ -73,9 +76,9 @@ public class LoanServiceImp implements LoanService {
     }
 
     @Override
-    public LoanResponse patchLoan(LoanResponse loanResponse, Integer loanId) {
+    public LoanResponse patchLoan(LoanPatchRequest loanRequest, Integer loanId) {
 
-        Integer loanPatched = loanRepository.patchLoan(loanResponse, loanId);
+        Integer loanPatched = loanRepository.patchLoan(loanRequest, loanId);
 
         if (loanPatched == 0) {
 

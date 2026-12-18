@@ -124,7 +124,7 @@ public class BorrowerPostRequest {
 
     // HELPER METHODS ===== //
     @AssertTrue(message = "Borrower gender must either be \"M\" or \"F\".")
-    private boolean isGenderValid() {
+    public boolean isGenderValid() {
 
         return borrowerGender == null || borrowerGender == 'M' || borrowerGender == 'F';
     }

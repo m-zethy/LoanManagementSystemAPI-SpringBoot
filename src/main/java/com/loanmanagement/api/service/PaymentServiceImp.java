@@ -2,6 +2,9 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.PaymentPostRequest;
+import com.loanmanagement.api.dto.PaymentPutRequest;
+import com.loanmanagement.api.dto.PaymentPatchRequest;
 import com.loanmanagement.api.dto.PaymentResponse;
 
 
@@ -51,17 +54,17 @@ public class PaymentServiceImp implements PaymentService {
     }
 
     @Override
-    public PaymentResponse insertPayment(PaymentResponse paymentResponse) {
+    public PaymentResponse insertPayment(PaymentPostRequest paymentRequest) {
 
-        Integer paymentInserted = paymentRepository.insertPayment(paymentResponse);
+        Integer paymentInserted = paymentRepository.insertPayment(paymentRequest);
 
         return paymentRepository.getPaymentById(paymentInserted);
     }
 
     @Override
-    public PaymentResponse updatePayment(PaymentResponse paymentResponse, Integer paymentId) {
+    public PaymentResponse updatePayment(PaymentPutRequest paymentRequest, Integer paymentId) {
 
-        Integer rowsAffected = paymentRepository.updatePayment(paymentResponse, paymentId);
+        Integer rowsAffected = paymentRepository.updatePayment(paymentRequest, paymentId);
 
         if (rowsAffected == 0) {
 
@@ -72,9 +75,9 @@ public class PaymentServiceImp implements PaymentService {
     }
 
     @Override
-    public PaymentResponse patchPayment(PaymentResponse paymentResponse, Integer paymentId) {
+    public PaymentResponse patchPayment(PaymentPatchRequest paymentRequest, Integer paymentId) {
 
-        Integer rowsAffected = paymentRepository.patchPayment(paymentResponse, paymentId);
+        Integer rowsAffected = paymentRepository.patchPayment(paymentRequest, paymentId);
 
         if (rowsAffected == 0) {
 

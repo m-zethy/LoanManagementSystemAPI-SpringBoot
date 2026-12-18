@@ -2,6 +2,9 @@ package com.loanmanagement.api.controller;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.PaymentPostRequest;
+import com.loanmanagement.api.dto.PaymentPutRequest;
+import com.loanmanagement.api.dto.PaymentPatchRequest;
 import com.loanmanagement.api.dto.PaymentResponse;
 import com.loanmanagement.api.service.PaymentService;
 
@@ -14,6 +17,10 @@ import org.springframework.web.bind.annotation.*;
 
 // IMPORT JAVA LIBRARY ===== //
 import java.util.List;
+
+
+// IMPORT JAKARTA LIBRARY ===== //
+import jakarta.validation.Valid;
 
 
 // MAIN CLASS ===== //
@@ -46,25 +53,25 @@ public class PaymentController {
     }
 
     @PostMapping
-    public ResponseEntity<PaymentResponse> insertPayment(@RequestBody PaymentResponse paymentResponse) {
+    public ResponseEntity<PaymentResponse> insertPayment(@Valid @RequestBody PaymentPostRequest paymentRequest) {
 
-        PaymentResponse paymentInserted = paymentService.insertPayment(paymentResponse);
+        PaymentResponse paymentInserted = paymentService.insertPayment(paymentRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(paymentInserted);
     }
 
     @PutMapping("/{paymentId}")
-    public ResponseEntity<PaymentResponse> updatePayment(@RequestBody PaymentResponse paymentResponse, @PathVariable Integer paymentId) {
+    public ResponseEntity<PaymentResponse> updatePayment(@Valid @RequestBody PaymentPutRequest paymentRequest, @PathVariable Integer paymentId) {
 
-        PaymentResponse paymentUpdated = paymentService.updatePayment(paymentResponse, paymentId);
+        PaymentResponse paymentUpdated = paymentService.updatePayment(paymentRequest, paymentId);
 
         return ResponseEntity.status(HttpStatus.OK).body(paymentUpdated);
     }
 
     @PatchMapping("/{paymentId}")
-    public ResponseEntity<PaymentResponse> patchPayment(@RequestBody PaymentResponse paymentResponse, @PathVariable Integer paymentId) {
+    public ResponseEntity<PaymentResponse> patchPayment(@Valid @RequestBody PaymentPatchRequest paymentRequest, @PathVariable Integer paymentId) {
 
-        PaymentResponse paymentPatched = paymentService.patchPayment(paymentResponse, paymentId);
+        PaymentResponse paymentPatched = paymentService.patchPayment(paymentRequest, paymentId);
 
         return ResponseEntity.status(HttpStatus.OK).body(paymentPatched);
     }

@@ -2,8 +2,11 @@ package com.loanmanagement.api.controller;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.service.LoanService;
+import com.loanmanagement.api.dto.LoanPostRequest;
+import com.loanmanagement.api.dto.LoanPutRequest;
+import com.loanmanagement.api.dto.LoanPatchRequest;
 import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.service.LoanService;
 
 
 // IMPORT JAVA LIBRARY ===== //
@@ -14,6 +17,10 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+
+// IMPORT JAKARTA LIBRARY ===== //
+import jakarta.validation.Valid;
 
 
 // MAIN CLASS ===== //
@@ -46,25 +53,25 @@ public class LoanController {
     }
 
     @PostMapping
-    public ResponseEntity<LoanResponse> insertLoan(@RequestBody LoanResponse loanResponse) {
+    public ResponseEntity<LoanResponse> insertLoan(@Valid @RequestBody LoanPostRequest loanRequest) {
 
-        LoanResponse loanInserted = loanService.insertLoan(loanResponse);
+        LoanResponse loanInserted = loanService.insertLoan(loanRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(loanInserted);
     }
 
     @PutMapping("/{loanId}")
-    public ResponseEntity<LoanResponse> updateLoan(@RequestBody LoanResponse loanResponse, @PathVariable Integer loanId) {
+    public ResponseEntity<LoanResponse> updateLoan(@Valid @RequestBody LoanPutRequest loanRequest, @PathVariable Integer loanId) {
 
-        LoanResponse loanUpdated = loanService.updateLoan(loanResponse, loanId);
+        LoanResponse loanUpdated = loanService.updateLoan(loanRequest, loanId);
 
         return ResponseEntity.status(HttpStatus.OK).body(loanUpdated);
     }
 
     @PatchMapping("/{loanId}")
-    public ResponseEntity<LoanResponse> patchLoan(@RequestBody LoanResponse loanResponse, @PathVariable Integer loanId) {
+    public ResponseEntity<LoanResponse> patchLoan(@Valid @RequestBody LoanPatchRequest loanRequest, @PathVariable Integer loanId) {
 
-        LoanResponse loanPatched = loanService.patchLoan(loanResponse, loanId);
+        LoanResponse loanPatched = loanService.patchLoan(loanRequest, loanId);
 
         return ResponseEntity.status(HttpStatus.OK).body(loanPatched);
     }

@@ -1,6 +1,8 @@
 package com.loanmanagement.api.repository;
 
-import com.loanmanagement.api.dto.PaymentResponse;
+
+// IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.*;
 
 import java.util.List;
 
@@ -11,13 +13,13 @@ public interface PaymentRepository {
     PaymentResponse getPaymentById(Integer paymentId);
 
     // POST METHODS ===== //
-    Integer insertPayment(PaymentResponse paymentResponse);
+    Integer insertPayment(PaymentPostRequest paymentRequest);
 
     // PUT METHODS ===== //
-    Integer updatePayment(PaymentResponse paymentResponse, Integer paymentId);
+    Integer updatePayment(PaymentPutRequest paymentRequest, Integer paymentId);
 
     // PATCH METHODS ===== //
-    Integer patchPayment(PaymentResponse paymentResponse, Integer paymentId);
+    Integer patchPayment(PaymentPatchRequest paymentRequest, Integer paymentId);
 
     // DELETE METHODS ===== //
     Integer deletePayment(Integer paymentId);

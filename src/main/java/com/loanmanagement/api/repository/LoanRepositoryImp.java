@@ -2,6 +2,9 @@ package com.loanmanagement.api.repository;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.LoanPostRequest;
+import com.loanmanagement.api.dto.LoanPutRequest;
+import com.loanmanagement.api.dto.LoanPatchRequest;
 import com.loanmanagement.api.dto.LoanResponse;
 
 
@@ -91,7 +94,7 @@ public class LoanRepositoryImp implements LoanRepository {
     }
 
     @Override
-    public Integer insertLoan(LoanResponse loanResponse) {
+    public Integer insertLoan(LoanPostRequest loanRequest) {
 
         String sql = """
                 INSERT INTO loans(
@@ -99,9 +102,8 @@ public class LoanRepositoryImp implements LoanRepository {
                     loanPrincipalAmount,
                     loanInterestType,
                     loanInterestRate,
-                    loanNumberInYears,
-                    loanStatus
-                ) VALUES (?, ?, ?, ?, ?, ?)
+                    loanNumberInYears
+                ) VALUES (?, ?, ?, ?, ?)
                 """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -113,12 +115,11 @@ public class LoanRepositoryImp implements LoanRepository {
                     Statement.RETURN_GENERATED_KEYS
             );
 
-            pstmt.setInt(1, loanResponse.getLoanBorrowerId());
-            pstmt.setBigDecimal(2, loanResponse.getLoanPrincipalAmount());
-            pstmt.setString(3, loanResponse.getLoanInterestType());
-            pstmt.setBigDecimal(4, loanResponse.getLoanInterestRate());
-            pstmt.setBigDecimal(5, loanResponse.getLoanNumberInYears());
-            pstmt.setString(6, loanResponse.getLoanStatus());
+            pstmt.setInt(1, loanRequest.getLoanBorrowerId());
+            pstmt.setBigDecimal(2, loanRequest.getLoanPrincipalAmount());
+            pstmt.setString(3, loanRequest.getLoanInterestType());
+            pstmt.setBigDecimal(4, loanRequest.getLoanInterestRate());
+            pstmt.setBigDecimal(5, loanRequest.getLoanNumberInYears());
 
             return pstmt;
         }, keyHolder);
@@ -127,7 +128,7 @@ public class LoanRepositoryImp implements LoanRepository {
     }
 
     @Override
-    public Integer updateLoan(LoanResponse loanResponse, Integer loanId) {
+    public Integer updateLoan(LoanPutRequest loanRequest, Integer loanId) {
 
         String sql = """
                 UPDATE loans
@@ -135,64 +136,62 @@ public class LoanRepositoryImp implements LoanRepository {
                     loanPrincipalAmount = ?,
                     loanInterestType = ?,
                     loanInterestRate = ?,
-                    loanNumberInYears = ?,
-                    loanStatus = ?,
+                    loanNumberInYears = ?
                     loanLatestUpdate = CURRENT_TIMESTAMP
                 WHERE loanID = ?                        
                 """;
 
         return jdbcTemplate.update(
                 sql,
-                loanResponse.getLoanBorrowerId(),
-                loanResponse.getLoanPrincipalAmount(),
-                loanResponse.getLoanInterestType(),
-                loanResponse.getLoanInterestRate(),
-                loanResponse.getLoanNumberInYears(),
-                loanResponse.getLoanStatus(),
+                loanRequest.getLoanBorrowerId(),
+                loanRequest.getLoanPrincipalAmount(),
+                loanRequest.getLoanInterestType(),
+                loanRequest.getLoanInterestRate(),
+                loanRequest.getLoanNumberInYears(),
                 loanId
         );
     }
 
     @Override
-    public Integer patchLoan(LoanResponse loanResponse, Integer loanId) {
+    public Integer patchLoan(LoanPatchRequest loanRequest, Integer loanId) {
 
         List<String> chosenFields = new ArrayList<>();
         List<Object> valuesParameters = new ArrayList<>();
 
-        if (loanResponse.getLoanBorrowerId() != null) {
+        if (loanRequest.getLoanBorrowerId() != null) {
 
             chosenFields.add("loanBorrowerID = ?");
-            valuesParameters.add(loanResponse.getLoanBorrowerId());
+            valuesParameters.add(loanRequest.getLoanBorrowerId());
         }
 
-        if (loanResponse.getLoanPrincipalAmount() != null) {
+        if (loanRequest.getLoanPrincipalAmount() != null) {
 
             chosenFields.add("loanPrincipalAmount = ?");
-            valuesParameters.add(loanResponse.getLoanPrincipalAmount());
+            valuesParameters.add(loanRequest.getLoanPrincipalAmount());
         }
 
-        if (loanResponse.getLoanInterestType() != null) {
+        if (loanRequest.getLoanInterestType() != null) {
 
             chosenFields.add("loanInterestType = ?");
-            valuesParameters.add(loanResponse.getLoanInterestType());
+            valuesParameters.add(loanRequest.getLoanInterestType());
         }
 
-        if (loanResponse.getLoanInterestRate() != null) {
+        if (loanRequest.getLoanInterestRate() != null) {
 
             chosenFields.add("loanInterestRate = ?");
-            valuesParameters.add(loanResponse.getLoanInterestRate());
+            valuesParameters.add(loanRequest.getLoanInterestRate());
         }
 
-        if (loanResponse.getLoanNumberInYears() != null) {
+        if (loanRequest.getLoanNumberInYears() != null) {
 
             chosenFields.add("loanNumberInYears");
-            valuesParameters.add(loanResponse.getLoanNumberInYears());
+            valuesParameters.add(loanRequest.getLoanNumberInYears());
         }
 
-        if (loanResponse.getLoanStatus() != null) {
+        if (loanRequest.getLoanStatus() != null) {
 
             chosenFields.add("loanStatus = ?");
-            valuesParameters.add(loanResponse.getLoanStatus());
+            valuesParameters.add(loanRequest.getLoanStatus());
         }
 
         if (chosenFields.isEmpty()) {

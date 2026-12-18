@@ -2,7 +2,7 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.dto.PaymentResponse;
+import com.loanmanagement.api.dto.*;
 
 
 // IMPORT JAVA LIBRARY ===== //
@@ -17,13 +17,13 @@ public interface PaymentService {
     PaymentResponse getPaymentById(Integer paymentId);
 
     // POST METHODS ===== //
-    PaymentResponse insertPayment(PaymentResponse paymentResponse);
+    PaymentResponse insertPayment(PaymentPostRequest paymentRequest);
 
     // PUT METHODS ===== //
-    PaymentResponse updatePayment(PaymentResponse paymentResponse, Integer paymentId);
+    PaymentResponse updatePayment(PaymentPutRequest paymentRequest, Integer paymentId);
 
     // PATCH METHODS ===== //
-    PaymentResponse patchPayment(PaymentResponse paymentResponse, Integer paymentId);
+    PaymentResponse patchPayment(PaymentPatchRequest paymentRequest, Integer paymentId);
 
     // DELETE METHODS ===== //
     void deletePayment(Integer paymentId);

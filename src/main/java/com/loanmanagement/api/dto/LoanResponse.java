@@ -91,6 +91,7 @@ public class LoanResponse {
     }
 
     public void setLoanInterestRate(BigDecimal loanInterestRate) {
+
         this.loanInterestRate = loanInterestRate;
     }
 

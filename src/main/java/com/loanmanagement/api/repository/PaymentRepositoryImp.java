@@ -2,6 +2,9 @@ package com.loanmanagement.api.repository;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.PaymentPostRequest;
+import com.loanmanagement.api.dto.PaymentPutRequest;
+import com.loanmanagement.api.dto.PaymentPatchRequest;
 import com.loanmanagement.api.dto.PaymentResponse;
 
 
@@ -83,7 +86,7 @@ public class PaymentRepositoryImp implements PaymentRepository {
     }
 
     @Override
-    public Integer insertPayment(PaymentResponse paymentResponse) {
+    public Integer insertPayment(PaymentPostRequest paymentRequest) {
 
         String sql = """
                 INSERT INTO payments(
@@ -103,10 +106,10 @@ public class PaymentRepositoryImp implements PaymentRepository {
                     Statement.RETURN_GENERATED_KEYS
             );
 
-            pstmt.setString(1, paymentResponse.getPaymentTitle());
-            pstmt.setInt(2, paymentResponse.getPaymentLoanId());
-            pstmt.setBigDecimal(3, paymentResponse.getPaymentAmount());
-            pstmt.setString(4, paymentResponse.getPaymentMethod());
+            pstmt.setString(1, paymentRequest.getPaymentTitle());
+            pstmt.setInt(2, paymentRequest.getPaymentLoanId());
+            pstmt.setBigDecimal(3, paymentRequest.getPaymentAmount());
+            pstmt.setString(4, paymentRequest.getPaymentMethod());
 
             return pstmt;
         }, keyHolder);
@@ -115,7 +118,7 @@ public class PaymentRepositoryImp implements PaymentRepository {
     }
 
     @Override
-    public Integer updatePayment(PaymentResponse paymentResponse, Integer paymentId) {
+    public Integer updatePayment(PaymentPutRequest paymentRequest, Integer paymentId) {
 
         String sql = """
                 UPDATE payments
@@ -129,42 +132,42 @@ public class PaymentRepositoryImp implements PaymentRepository {
 
         return jdbcTemplate.update(
                 sql,
-                paymentResponse.getPaymentTitle(),
-                paymentResponse.getPaymentLoanId(),
-                paymentResponse.getPaymentAmount(),
-                paymentResponse.getPaymentMethod(),
+                paymentRequest.getPaymentTitle(),
+                paymentRequest.getPaymentLoanId(),
+                paymentRequest.getPaymentAmount(),
+                paymentRequest.getPaymentMethod(),
                 paymentId
         );
     }
 
     @Override
-    public Integer patchPayment(PaymentResponse paymentResponse, Integer paymentId) {
+    public Integer patchPayment(PaymentPatchRequest paymentRequest, Integer paymentId) {
 
         List<String> chosenFields = new ArrayList<>();
         List<Object> valuesParameters = new ArrayList<>();
 
-        if (paymentResponse.getPaymentTitle() != null) {
+        if (paymentRequest.getPaymentTitle() != null) {
 
             chosenFields.add("paymentTitle = ?");
-            valuesParameters.add(paymentResponse.getPaymentTitle());
+            valuesParameters.add(paymentRequest.getPaymentTitle());
         }
 
-        if (paymentResponse.getPaymentLoanId() != null) {
+        if (paymentRequest.getPaymentLoanId() != null) {
 
             chosenFields.add("paymentLoanId = ?");
-            valuesParameters.add(paymentResponse.getPaymentLoanId());
+            valuesParameters.add(paymentRequest.getPaymentLoanId());
         }
 
-        if (paymentResponse.getPaymentAmount() != null) {
+        if (paymentRequest.getPaymentAmount() != null) {
 
             chosenFields.add("paymentAmount = ?");
-            valuesParameters.add(paymentResponse.getPaymentAmount());
+            valuesParameters.add(paymentRequest.getPaymentAmount());
         }
 
-        if (paymentResponse.getPaymentMethod() != null) {
+        if (paymentRequest.getPaymentMethod() != null) {
 
             chosenFields.add("paymentMethod = ?");
-            valuesParameters.add(paymentResponse.getPaymentMethod());
+            valuesParameters.add(paymentRequest.getPaymentMethod());
         }
 
         if (chosenFields.isEmpty()) {
