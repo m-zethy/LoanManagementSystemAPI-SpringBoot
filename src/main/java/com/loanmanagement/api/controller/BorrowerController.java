@@ -2,6 +2,9 @@ package com.loanmanagement.api.controller;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.BorrowerPostRequest;
+import com.loanmanagement.api.dto.BorrowerPutRequest;
+import com.loanmanagement.api.dto.BorrowerPatchRequest;
 import com.loanmanagement.api.dto.BorrowerResponse;
 import com.loanmanagement.api.service.BorrowerService;
 
@@ -14,6 +17,10 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+
+// IMPORT JAKARTA LIBRARY ===== //
+import jakarta.validation.Valid;
 
 
 // MAIN CLASS ===== //
@@ -43,25 +50,25 @@ public class BorrowerController {
     }
 
     @PostMapping
-    public ResponseEntity<BorrowerResponse> insertBorrower(@RequestBody BorrowerResponse borrowerResponse) {
+    public ResponseEntity<BorrowerResponse> insertBorrower(@Valid @RequestBody BorrowerPostRequest borrowerRequest) {
 
-        BorrowerResponse borrowerInserted = borrowerService.insertBorrower(borrowerResponse);
+        BorrowerResponse borrowerInserted = borrowerService.insertBorrower(borrowerRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(borrowerInserted);
     }
 
     @PutMapping("/{borrowerId}")
-    public ResponseEntity<BorrowerResponse> updateBorrower(@RequestBody BorrowerResponse borrowerResponse, @PathVariable Integer borrowerId) {
+    public ResponseEntity<BorrowerResponse> updateBorrower(@Valid @RequestBody BorrowerPutRequest borrowerRequest, @PathVariable Integer borrowerId) {
 
-        BorrowerResponse borrowerUpdated = borrowerService.updateBorrower(borrowerResponse, borrowerId);
+        BorrowerResponse borrowerUpdated = borrowerService.updateBorrower(borrowerRequest, borrowerId);
 
         return ResponseEntity.status(HttpStatus.OK).body(borrowerUpdated);
     }
 
     @PatchMapping("/{borrowerId}")
-    public ResponseEntity<BorrowerResponse> patchBorrower(@RequestBody BorrowerResponse borrowerResponse, @PathVariable Integer borrowerId) {
+    public ResponseEntity<BorrowerResponse> patchBorrower(@Valid @RequestBody BorrowerPatchRequest borrowerRequest, @PathVariable Integer borrowerId) {
 
-        BorrowerResponse borrowerPatched = borrowerService.patchBorrower(borrowerResponse, borrowerId);
+        BorrowerResponse borrowerPatched = borrowerService.patchBorrower(borrowerRequest, borrowerId);
 
         return ResponseEntity.status(HttpStatus.OK).body(borrowerPatched);
     }

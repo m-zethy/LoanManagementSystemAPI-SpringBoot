@@ -2,6 +2,9 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.BorrowerPostRequest;
+import com.loanmanagement.api.dto.BorrowerPutRequest;
+import com.loanmanagement.api.dto.BorrowerPatchRequest;
 import com.loanmanagement.api.dto.BorrowerResponse;
 
 
@@ -17,13 +20,13 @@ public interface BorrowerService {
     BorrowerResponse getBorrowerById(Integer borrowerId);
 
     // POST METHODS ===== //
-    BorrowerResponse insertBorrower(BorrowerResponse borrowerResponse);
+    BorrowerResponse insertBorrower(BorrowerPostRequest borrowerRequest);
 
     // PUT METHODS ===== //
-    BorrowerResponse updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
+    BorrowerResponse updateBorrower(BorrowerPutRequest borrowerRequest, Integer borrowerId);
 
     // PATCH METHODS ===== //
-    BorrowerResponse patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId);
+    BorrowerResponse patchBorrower(BorrowerPatchRequest borrowerRequest, Integer borrowerId);
 
     // DELETE METHODS ===== //
     void deleteBorrower(Integer borrowerId);

@@ -1,6 +1,13 @@
 package com.loanmanagement.api.repository;
 
 
+// IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.BorrowerPostRequest;
+import com.loanmanagement.api.dto.BorrowerPutRequest;
+import com.loanmanagement.api.dto.BorrowerPatchRequest;
+import com.loanmanagement.api.dto.BorrowerResponse;
+
+
 // IMPORT JAVA LIBRARY ===== //
 import java.util.Collection;
 import java.util.List;
@@ -14,7 +21,6 @@ import java.sql.Statement;
 
 
 // IMPORT SPRING LIBRARY ===== //
-import com.loanmanagement.api.dto.BorrowerResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -90,7 +96,7 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
     }
 
     @Override
-    public Integer insertBorrower(BorrowerResponse borrowerResponse) {
+    public Integer insertBorrower(BorrowerPostRequest borrowerRequest) {
 
         String sql = """
                 INSERT INTO borrowers(
@@ -99,9 +105,8 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                     borrowerGender,
                     borrowerAddress,
                     borrowerPhoneNo,
-                    borrowerEmailAddress,
-                    borrowerStatus                  
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    borrowerEmailAddress                  
+                ) VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -113,13 +118,12 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                     Statement.RETURN_GENERATED_KEYS
             );
 
-            pstmt.setString(1, borrowerResponse.getBorrowerName());
-            pstmt.setDate(2, Date.valueOf(borrowerResponse.getBorrowerBirthday()));
-            pstmt.setString(3, borrowerResponse.getBorrowerGender().toString());
-            pstmt.setString(4, borrowerResponse.getBorrowerAddress());
-            pstmt.setString(5, borrowerResponse.getBorrowerPhoneNo());
-            pstmt.setString(6, borrowerResponse.getBorrowerEmailAddress());
-            pstmt.setString(7, borrowerResponse.getBorrowerStatus());
+            pstmt.setString(1, borrowerRequest.getBorrowerName());
+            pstmt.setDate(2, Date.valueOf(borrowerRequest.getBorrowerBirthday()));
+            pstmt.setString(3, borrowerRequest.getBorrowerGender().toString());
+            pstmt.setString(4, borrowerRequest.getBorrowerAddress());
+            pstmt.setString(5, borrowerRequest.getBorrowerPhoneNo());
+            pstmt.setString(6, borrowerRequest.getBorrowerEmailAddress());
 
             return pstmt;
         }, keyHolder);
@@ -128,7 +132,7 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
     }
 
     @Override
-    public Integer updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+    public Integer updateBorrower(BorrowerPutRequest borrowerRequest, Integer borrowerId) {
 
         String sql = """
                 UPDATE borrowers
@@ -138,70 +142,68 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                     borrowerAddress = ?,
                     borrowerPhoneNo = ?,
                     borrowerEmailAddress = ?,
-                    borrowerStatus = ?,
                     borrowerLatestUpdate = CURRENT_TIMESTAMP
                 WHERE borrowerID = ?    
                 """;
 
         return jdbcTemplate.update(
                 sql,
-                borrowerResponse.getBorrowerName(),
-                Date.valueOf(borrowerResponse.getBorrowerBirthday()),
-                borrowerResponse.getBorrowerGender(),
-                borrowerResponse.getBorrowerAddress(),
-                borrowerResponse.getBorrowerPhoneNo(),
-                borrowerResponse.getBorrowerEmailAddress(),
-                borrowerResponse.getBorrowerStatus(),
+                borrowerRequest.getBorrowerName(),
+                Date.valueOf(borrowerRequest.getBorrowerBirthday()),
+                borrowerRequest.getBorrowerGender(),
+                borrowerRequest.getBorrowerAddress(),
+                borrowerRequest.getBorrowerPhoneNo(),
+                borrowerRequest.getBorrowerEmailAddress(),
                 borrowerId
         );
     }
 
     @Override
-    public Integer patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+    public Integer patchBorrower(BorrowerPatchRequest borrowerRequest, Integer borrowerId) {
 
         List<String> chosenFields = new ArrayList<>();
         List<Object> valuesParameters = new ArrayList<>();
 
-        if (borrowerResponse.getBorrowerName() != null) {
+        if (borrowerRequest.getBorrowerName() != null) {
 
             chosenFields.add("borrowerName = ?");
-            valuesParameters.add(borrowerResponse.getBorrowerName());
+            valuesParameters.add(borrowerRequest.getBorrowerName());
         }
 
-        if (borrowerResponse.getBorrowerBirthday() != null) {
+        if (borrowerRequest.getBorrowerBirthday() != null) {
 
             chosenFields.add("borrowerBirthday = ?");
-            valuesParameters.add(Date.valueOf(borrowerResponse.getBorrowerBirthday()));
+            valuesParameters.add(Date.valueOf(borrowerRequest.getBorrowerBirthday()));
         }
 
-        if (borrowerResponse.getBorrowerGender() != null) {
+        if (borrowerRequest.getBorrowerGender() != null) {
 
             chosenFields.add("borrowerGender = ?");
-            valuesParameters.add(borrowerResponse.getBorrowerGender());
+            valuesParameters.add(borrowerRequest.getBorrowerGender());
         }
 
-        if (borrowerResponse.getBorrowerAddress() != null) {
+        if (borrowerRequest.getBorrowerAddress() != null) {
 
             chosenFields.add("borrowerAddress = ?");
-            valuesParameters.add(borrowerResponse.getBorrowerAddress());
+            valuesParameters.add(borrowerRequest.getBorrowerAddress());
         }
 
-        if (borrowerResponse.getBorrowerPhoneNo() != null) {
+        if (borrowerRequest.getBorrowerPhoneNo() != null) {
 
             chosenFields.add("borrowerPhoneNo = ?");
-            valuesParameters.add(borrowerResponse.getBorrowerPhoneNo());
+            valuesParameters.add(borrowerRequest.getBorrowerPhoneNo());
         }
 
-        if (borrowerResponse.getBorrowerEmailAddress() != null) {
+        if (borrowerRequest.getBorrowerEmailAddress() != null) {
 
             chosenFields.add("borrowerEmailAddress = ?");
-            valuesParameters.add(borrowerResponse.getBorrowerEmailAddress());
+            valuesParameters.add(borrowerRequest.getBorrowerEmailAddress());
         }
 
-        if (borrowerResponse.getBorrowerStatus() != null) {
+        if (borrowerRequest.getBorrowerStatus() != null) {
 
             chosenFields.add("borrowerStatus = ?");
-            valuesParameters.add(borrowerResponse.getBorrowerStatus());
+            valuesParameters.add(borrowerRequest.getBorrowerStatus());
         }
 
         if (chosenFields.isEmpty()) {

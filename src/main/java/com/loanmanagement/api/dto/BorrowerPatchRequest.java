@@ -10,14 +10,12 @@ import jakarta.validation.constraints.*;
 
 
 // MAIN CLASS ===== //
-public class BorrowerRequest {
+public class BorrowerPatchRequest {
 
     // VARIABLES ===== //
-    @NotBlank(message = "Borrower name is required.")
     @Size(max = 100, message = "Borrower name cannot exceed 100 characters.")
     private String borrowerName;
 
-    @NotNull(message = "Borrower date of birth is required.")
     @Past(message = "Borrower date of birth must be from the past dates.")
     private LocalDate borrowerBirthday;
 
@@ -26,7 +24,6 @@ public class BorrowerRequest {
     @Size(max = 255, message = "Borrower address cannot exceed 255 characters.")
     private String borrowerAddress;
 
-    @NotBlank(message = "Borrower phone number is required.")
     @Size(max = 20, message = "Borrower phone number cannot exceed 20 characters.")
     private String borrowerPhoneNo;
 
@@ -39,9 +36,9 @@ public class BorrowerRequest {
 
 
     // CONSTRUCTORS ===== //
-    public BorrowerRequest() {}
+    public BorrowerPatchRequest() {}
 
-    public BorrowerRequest(
+    public BorrowerPatchRequest(
             String borrowerName,
             LocalDate borrowerBirthday,
             Character borrowerGender,

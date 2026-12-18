@@ -2,6 +2,9 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
+import com.loanmanagement.api.dto.BorrowerPostRequest;
+import com.loanmanagement.api.dto.BorrowerPutRequest;
+import com.loanmanagement.api.dto.BorrowerPatchRequest;
 import com.loanmanagement.api.dto.BorrowerResponse;
 import com.loanmanagement.api.repository.BorrowerRepository;
 
@@ -52,17 +55,17 @@ public class BorrowerServiceImp implements BorrowerService {
     }
 
     @Override
-    public BorrowerResponse insertBorrower(BorrowerResponse borrowerResponse) {
+    public BorrowerResponse insertBorrower(BorrowerPostRequest borrowerRequest) {
 
-        Integer borrowerId = borrowerRepository.insertBorrower(borrowerResponse);
+        Integer borrowerId = borrowerRepository.insertBorrower(borrowerRequest);
 
         return borrowerRepository.getBorrowerById(borrowerId);
     }
 
     @Override
-    public BorrowerResponse updateBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+    public BorrowerResponse updateBorrower(BorrowerPutRequest borrowerRequest, Integer borrowerId) {
 
-        Integer rowsAffected = borrowerRepository.updateBorrower(borrowerResponse, borrowerId);
+        Integer rowsAffected = borrowerRepository.updateBorrower(borrowerRequest, borrowerId);
 
         if (rowsAffected == 0) {
 
@@ -73,9 +76,9 @@ public class BorrowerServiceImp implements BorrowerService {
     }
 
     @Override
-    public BorrowerResponse patchBorrower(BorrowerResponse borrowerResponse, Integer borrowerId) {
+    public BorrowerResponse patchBorrower(BorrowerPatchRequest borrowerRequest, Integer borrowerId) {
 
-        Integer rowsAffected = borrowerRepository.patchBorrower(borrowerResponse, borrowerId);
+        Integer rowsAffected = borrowerRepository.patchBorrower(borrowerRequest, borrowerId);
 
         if (rowsAffected == 0) {
 
