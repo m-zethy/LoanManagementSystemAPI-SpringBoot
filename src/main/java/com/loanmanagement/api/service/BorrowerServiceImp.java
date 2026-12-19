@@ -2,10 +2,7 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.dto.BorrowerPostRequest;
-import com.loanmanagement.api.dto.BorrowerPutRequest;
-import com.loanmanagement.api.dto.BorrowerPatchRequest;
-import com.loanmanagement.api.dto.BorrowerResponse;
+import com.loanmanagement.api.dto.*;
 import com.loanmanagement.api.repository.BorrowerRepository;
 
 
@@ -51,6 +48,42 @@ public class BorrowerServiceImp implements BorrowerService {
         } catch (EmptyResultDataAccessException e) {
 
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Borrower not found.");
+        }
+    }
+
+    @Override
+    public List<LoanResponse> getAllLoansByBorrower(Integer borrowerId) {
+
+        return borrowerRepository.getAllLoansByBorrower(borrowerId);
+    }
+
+    @Override
+    public LoanResponse getLoanByBorrower(Integer borrowerId, Integer loanId) {
+
+        try {
+
+            return borrowerRepository.getLoanByBorrower(borrowerId, loanId);
+        } catch (EmptyResultDataAccessException e) {
+
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found.");
+        }
+    }
+
+    @Override
+    public List<PaymentResponse> getAllPaymentsByBorrower(Integer borrowerId) {
+
+        return borrowerRepository.getAllPaymentsByBorrower(borrowerId);
+    }
+
+    @Override
+    public PaymentResponse getPaymentByBorrower(Integer borrowerId, Integer paymentId) {
+
+        try {
+
+            return borrowerRepository.getPaymentByBorrower(borrowerId, paymentId);
+        } catch (EmptyResultDataAccessException e) {
+
+            throw new ResponseStatusException(HttpStatus.NO_CONTENT, "Payment not found.");
         }
     }
 

@@ -6,6 +6,8 @@ import com.loanmanagement.api.dto.BorrowerPostRequest;
 import com.loanmanagement.api.dto.BorrowerPutRequest;
 import com.loanmanagement.api.dto.BorrowerPatchRequest;
 import com.loanmanagement.api.dto.BorrowerResponse;
+import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.dto.PaymentResponse;
 
 
 // IMPORT JAVA LIBRARY ===== //
@@ -93,6 +95,134 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
         );
 
         return borrower;
+    }
+
+    @Override
+    public List<LoanResponse> getAllLoansByBorrower(Integer borrowerId) {
+
+        String sql = "SELECT * FROM loans WHERE loanBorrowerID = ?";
+
+        List<LoanResponse> allLoansByBorrower = jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new LoanResponse(
+                            rs.getInt("loanID"),
+                            rs.getInt("loanBorrowerID"),
+                            rs.getBigDecimal("loanPrincipalAmount"),
+                            rs.getString("loanInterestType"),
+                            rs.getBigDecimal("loanInterestRate"),
+                            rs.getBigDecimal("loanNumberInYears"),
+                            rs.getString("loanStatus"),
+                            rs.getTimestamp("loanDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("loanLatestUpdate").toLocalDateTime()
+                    );
+                },
+                borrowerId
+        );
+
+        return allLoansByBorrower;
+    }
+
+    @Override
+    public LoanResponse getLoanByBorrower(Integer borrowerId, Integer loanId) {
+
+        String sql = """
+                SELECT l.*
+                FROM loans AS l
+                INNER JOIN borrowers AS b
+                    ON l.loanBorrowerID = b.borrowerID
+                WHERE b.borrowerID = ?    
+                    AND l.loanID = ?
+                """;
+
+        LoanResponse loan = jdbcTemplate.queryForObject(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new LoanResponse(
+                            rs.getInt("loanID"),
+                            rs.getInt("loanBorrowerID"),
+                            rs.getBigDecimal("loanPrincipalAmount"),
+                            rs.getString("loanInterestType"),
+                            rs.getBigDecimal("loanInterestRate"),
+                            rs.getBigDecimal("loanNumberInYears"),
+                            rs.getString("loanStatus"),
+                            rs.getTimestamp("loanDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("loanLatestUpdate").toLocalDateTime()
+                    );
+                },
+                borrowerId,
+                loanId
+        );
+
+        return loan;
+    }
+
+    @Override
+    public List<PaymentResponse> getAllPaymentsByBorrower(Integer borrowerId) {
+
+        String sql = """
+                SELECT p.*
+                FROM payments AS p
+                INNER JOIN loans as l
+                    ON p.paymentLoanID = l.loanID
+                WHERE l.loanBorrowerID = ?    
+                """;
+
+        List<PaymentResponse> allPaymentsByBorrower = jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new PaymentResponse(
+                            rs.getInt("paymentID"),
+                            rs.getString("paymentTitle"),
+                            rs.getInt("paymentLoanId"),
+                            rs.getBigDecimal("paymentAmount"),
+                            rs.getString("paymentMethod"),
+                            rs.getTimestamp("paymentDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("paymentLatestUpdate").toLocalDateTime()
+                    );
+                },
+                borrowerId
+        );
+
+        return allPaymentsByBorrower;
+    }
+
+    @Override
+    public PaymentResponse getPaymentByBorrower(Integer borrowerId, Integer paymentId) {
+
+        String sql = """
+                SELECT p.*
+                FROM payments AS p
+                INNER JOIN loans AS l
+                    ON p.paymentLoanID = l.loanID
+                INNER JOIN borrowers AS b
+                    ON l.loanBorrowerID = b.borrowerID  
+                WHERE b.borrowerID = ?
+                    AND p.paymentID = ?
+                """;
+
+        PaymentResponse payment = jdbcTemplate.queryForObject(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new PaymentResponse(
+                            rs.getInt("paymentID"),
+                            rs.getString("paymentTitle"),
+                            rs.getInt("paymentLoanId"),
+                            rs.getBigDecimal("paymentAmount"),
+                            rs.getString("paymentMethod"),
+                            rs.getTimestamp("paymentDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("paymentLatestUpdate").toLocalDateTime()
+                    );
+                },
+                borrowerId,
+                paymentId
+        );
+
+        return payment;
     }
 
     @Override

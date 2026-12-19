@@ -6,6 +6,8 @@ import com.loanmanagement.api.dto.BorrowerPostRequest;
 import com.loanmanagement.api.dto.BorrowerPutRequest;
 import com.loanmanagement.api.dto.BorrowerPatchRequest;
 import com.loanmanagement.api.dto.BorrowerResponse;
+import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.dto.PaymentResponse;
 import com.loanmanagement.api.service.BorrowerService;
 
 
@@ -47,6 +49,30 @@ public class BorrowerController {
     public BorrowerResponse getBorrowerById(@PathVariable Integer borrowerId) {
 
         return borrowerService.getBorrowerById(borrowerId);
+    }
+
+    @GetMapping("/{borrowerId}/loans")
+    public List<LoanResponse> getAllLoansByBorrower(@PathVariable  Integer borrowerId) {
+
+        return borrowerService.getAllLoansByBorrower(borrowerId);
+    }
+
+    @GetMapping("/{borrowerId}/loans/{loanId}")
+    public LoanResponse getLoanByBorrower(@PathVariable Integer borrowerId, @PathVariable Integer loanId) {
+
+        return borrowerService.getLoanByBorrower(borrowerId, loanId);
+    }
+
+    @GetMapping("/{borrowerId}/payments")
+    public List<PaymentResponse> getAllPaymentsByBorrower(Integer borrowerId) {
+
+        return borrowerService.getAllPaymentsByBorrower(borrowerId);
+    }
+
+    @GetMapping("/{borrowerId}/payments/{paymentId}")
+    public PaymentResponse getPaymentByBorrower(Integer borrowerId, Integer paymentId) {
+
+        return borrowerService.getPaymentByBorrower(borrowerId, paymentId);
     }
 
     @PostMapping
