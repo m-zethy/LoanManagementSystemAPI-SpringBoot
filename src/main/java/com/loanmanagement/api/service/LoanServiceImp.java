@@ -2,10 +2,7 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.dto.LoanPostRequest;
-import com.loanmanagement.api.dto.LoanPutRequest;
-import com.loanmanagement.api.dto.LoanPatchRequest;
-import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.dto.*;
 import com.loanmanagement.api.repository.LoanRepository;
 
 
@@ -51,6 +48,24 @@ public class LoanServiceImp implements LoanService {
         } catch (EmptyResultDataAccessException e) {
 
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found.");
+        }
+    }
+
+    @Override
+    public List<PaymentResponse> getAllPaymentsByLoan(Integer loanId) {
+
+        return loanRepository.getAllPaymentsByLoan(loanId);
+    }
+
+    @Override
+    public PaymentResponse getPaymentByLoan(Integer loanID, Integer paymentId) {
+
+        try {
+
+            return loanRepository.getPaymentByLoan(loanID, paymentId);
+        } catch (EmptyResultDataAccessException e) {
+
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found.");
         }
     }
 

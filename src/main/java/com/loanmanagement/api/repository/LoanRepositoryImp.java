@@ -2,10 +2,7 @@ package com.loanmanagement.api.repository;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.dto.LoanPostRequest;
-import com.loanmanagement.api.dto.LoanPutRequest;
-import com.loanmanagement.api.dto.LoanPatchRequest;
-import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.dto.*;
 
 
 // IMPORT JAVA LIBARARY ===== //
@@ -91,6 +88,64 @@ public class LoanRepositoryImp implements LoanRepository {
         );
 
         return loan;
+    }
+
+    @Override
+    public List<PaymentResponse> getAllPaymentsByLoan(Integer loanId) {
+
+        String sql = "SELECT * FROM payments WHERE paymentLoanID = ?";
+
+        List<PaymentResponse> allPaymentsByLoan = jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new PaymentResponse(
+                            rs.getInt("paymentID"),
+                            rs.getString("paymentTitle"),
+                            rs.getInt("paymentLoanId"),
+                            rs.getBigDecimal("paymentAmount"),
+                            rs.getString("paymentMethod"),
+                            rs.getTimestamp("paymentDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("paymentLatestUpdate").toLocalDateTime()
+                    );
+                },
+                loanId
+        );
+
+        return allPaymentsByLoan;
+    }
+
+    @Override
+    public PaymentResponse getPaymentByLoan(Integer loanId, Integer paymentId) {
+
+        String sql = """
+                SELECT p.*
+                FROM payments AS p
+                INNER JOIN loans AS l
+                    ON p.paymentLoanID = l.loanID
+                WHERE l.loanID = ?
+                    AND p.paymentID = ?    
+                """;
+
+        PaymentResponse payment = jdbcTemplate.queryForObject(
+                sql,
+                (rs, rowNum) -> {
+
+                    return new PaymentResponse(
+                            rs.getInt("paymentID"),
+                            rs.getString("paymentTitle"),
+                            rs.getInt("paymentLoanId"),
+                            rs.getBigDecimal("paymentAmount"),
+                            rs.getString("paymentMethod"),
+                            rs.getTimestamp("paymentDateOfCreation").toLocalDateTime(),
+                            rs.getTimestamp("paymentLatestUpdate").toLocalDateTime()
+                    );
+                },
+                loanId,
+                paymentId
+        );
+
+        return payment;
     }
 
     @Override

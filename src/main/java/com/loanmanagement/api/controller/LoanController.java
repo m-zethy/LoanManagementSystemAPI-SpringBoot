@@ -2,10 +2,7 @@ package com.loanmanagement.api.controller;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.dto.LoanPostRequest;
-import com.loanmanagement.api.dto.LoanPutRequest;
-import com.loanmanagement.api.dto.LoanPatchRequest;
-import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.dto.*;
 import com.loanmanagement.api.service.LoanService;
 
 
@@ -50,6 +47,18 @@ public class LoanController {
     public LoanResponse getLoanById(@PathVariable Integer loanId) {
 
         return loanService.getLoanById(loanId);
+    }
+
+    @GetMapping("/{loanId}/payments")
+    public List<PaymentResponse> getAllPaymentsByLoan(@PathVariable Integer loanId) {
+
+        return loanService.getAllPaymentsByLoan(loanId);
+    }
+
+    @GetMapping("/{loanId}/payments/{paymentId}")
+    public PaymentResponse getPaymentByBorrower(@PathVariable Integer loanId, @PathVariable Integer paymentId) {
+
+        return loanService.getPaymentByLoan(loanId, paymentId);
     }
 
     @PostMapping

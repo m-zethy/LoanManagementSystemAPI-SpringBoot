@@ -2,10 +2,7 @@ package com.loanmanagement.api.service;
 
 
 // IMPORT PACKAGES ===== //
-import com.loanmanagement.api.dto.LoanPostRequest;
-import com.loanmanagement.api.dto.LoanPutRequest;
-import com.loanmanagement.api.dto.LoanPatchRequest;
-import com.loanmanagement.api.dto.LoanResponse;
+import com.loanmanagement.api.dto.*;
 
 
 // IMPORT  JAVA LIBRARY ===== //
@@ -18,6 +15,8 @@ public interface LoanService {
     // GET METHODS ===== //
     List<LoanResponse> getAllLoans();
     LoanResponse getLoanById(Integer loanId);
+    List<PaymentResponse> getAllPaymentsByLoan(Integer loanId);
+    PaymentResponse getPaymentByLoan(Integer loanId, Integer paymentId);
 
     // POST METHODS ===== //
     LoanResponse insertLoan(LoanPostRequest loanRequest);
