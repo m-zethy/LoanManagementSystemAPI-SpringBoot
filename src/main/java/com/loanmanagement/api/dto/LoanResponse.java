@@ -2,6 +2,7 @@ package com.loanmanagement.api.dto;
 
 
 // IMPORT JAVA LIBRARY ===== //
+import javax.swing.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -16,10 +17,15 @@ public class LoanResponse {
     private String loanInterestType;
     private BigDecimal loanInterestRate;
     private BigDecimal loanNumberInYears;
+    private BigDecimal loanAccumulatedInterest;
+    private BigDecimal loanFutureValue;
+    private BigDecimal loanOutstandingBalance;
     private String loanStatus;
     private LocalDateTime loanDateOfCreation;
     private LocalDateTime loanLatestUpdate;
 
+
+    // CONSTRUCTORS ===== //
     public LoanResponse() {}
 
     public LoanResponse(
@@ -133,5 +139,35 @@ public class LoanResponse {
     public void setLoanLatestUpdate(LocalDateTime loanLatestUpdate) {
 
         this.loanLatestUpdate = loanLatestUpdate;
+    }
+
+    public BigDecimal getLoanAccumulatedInterest() {
+
+        return loanAccumulatedInterest;
+    }
+
+    public void setLoanAccumulatedInterest(BigDecimal loanAccumulatedInterest) {
+
+        this.loanAccumulatedInterest = loanAccumulatedInterest;
+    }
+
+    public BigDecimal getLoanFutureValue() {
+
+        return loanFutureValue;
+    }
+
+    public void setLoanFutureValue(BigDecimal loanFutureValue) {
+
+        this.loanFutureValue = loanFutureValue;
+    }
+
+    public BigDecimal getLoanOutstandingBalance() {
+
+        return loanOutstandingBalance;
+    }
+
+    public void setLoanOutstandingBalance(BigDecimal loanOutstandingBalance) {
+
+        this.loanOutstandingBalance = loanOutstandingBalance;
     }
 }

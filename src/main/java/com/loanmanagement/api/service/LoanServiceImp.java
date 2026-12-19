@@ -4,6 +4,8 @@ package com.loanmanagement.api.service;
 // IMPORT PACKAGES ===== //
 import com.loanmanagement.api.dto.*;
 import com.loanmanagement.api.repository.LoanRepository;
+import com.loanmanagement.api.repository.PaymentRepository;
+import com.loanmanagement.api.management.LoanCalculator;
 
 
 // IMPORT JAVA LIBRARY ===== //
@@ -23,12 +25,16 @@ public class LoanServiceImp implements LoanService {
 
     // VARIABLES ===== //
     private final LoanRepository loanRepository;
+    private final PaymentRepository paymentRepository;
+
+    private final LoanCalculator calculator = new LoanCalculator();
 
 
     // CONSTRUCTOR ===== //
-    public LoanServiceImp(LoanRepository loanRepository) {
+    public LoanServiceImp(LoanRepository loanRepository, PaymentRepository paymentRepository) {
 
         this.loanRepository = loanRepository;
+        this.paymentRepository = paymentRepository;
     }
 
 
@@ -36,7 +42,17 @@ public class LoanServiceImp implements LoanService {
     @Override
     public List<LoanResponse> getAllLoans() {
 
-        return loanRepository.getAllLoans();
+        List<LoanResponse> allLoans = loanRepository.getAllLoans();
+
+        if (!allLoans.isEmpty()) {
+
+            for (LoanResponse loan : allLoans) {
+
+                setDynamicAttributes(loan);
+            }
+        }
+
+        return allLoans;
     }
 
     @Override
@@ -44,7 +60,11 @@ public class LoanServiceImp implements LoanService {
 
         try {
 
-            return loanRepository.getLoanById(loanId);
+            LoanResponse loan = loanRepository.getLoanById(loanId);
+
+            setDynamicAttributes(loan);
+
+            return loan;
         } catch (EmptyResultDataAccessException e) {
 
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found.");
@@ -74,7 +94,11 @@ public class LoanServiceImp implements LoanService {
 
         Integer loanInserted = loanRepository.insertLoan(loanRequest);
 
-        return loanRepository.getLoanById(loanInserted);
+        LoanResponse loan = loanRepository.getLoanById(loanInserted);
+
+        setDynamicAttributes(loan);
+
+        return loan;
     }
 
     @Override
@@ -87,7 +111,11 @@ public class LoanServiceImp implements LoanService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found.");
         }
 
-        return loanRepository.getLoanById(loanId);
+        LoanResponse loan = loanRepository.getLoanById(loanId);
+
+        setDynamicAttributes(loan);
+
+        return  loan;
     }
 
     @Override
@@ -100,7 +128,11 @@ public class LoanServiceImp implements LoanService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found.");
         }
 
-        return loanRepository.getLoanById(loanId);
+        LoanResponse loan = loanRepository.getLoanById(loanId);
+
+        setDynamicAttributes(loan);
+
+        return loan;
     }
 
     @Override
@@ -112,5 +144,38 @@ public class LoanServiceImp implements LoanService {
 
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found.");
         }
+    }
+
+
+    // HELPER METHODS ===== //
+    private void setDynamicAttributes(LoanResponse loan) {
+
+        loan.setLoanAccumulatedInterest(
+                calculator.calculateAccumulatedInterest(
+                        loan.getLoanPrincipalAmount(),
+                        loan.getLoanInterestType(),
+                        loan.getLoanInterestRate(),
+                        loan.getLoanNumberInYears()
+                )
+        );
+
+        loan.setLoanFutureValue(
+                calculator.calculateFutureValue(
+                        loan.getLoanPrincipalAmount(),
+                        loan.getLoanInterestType(),
+                        loan.getLoanInterestRate(),
+                        loan.getLoanNumberInYears()
+                )
+        );
+
+        loan.setLoanOutstandingBalance(
+                calculator.calculateOutstandingBalance(
+                        loan.getLoanPrincipalAmount(),
+                        loan.getLoanInterestType(),
+                        loan.getLoanInterestRate(),
+                        loan.getLoanNumberInYears(),
+                        paymentRepository.getPaymentSumByLoan(loan.getLoanId())
+                )
+        );
     }
 }

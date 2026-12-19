@@ -4,8 +4,13 @@ package com.loanmanagement.api.repository;
 // IMPORT PACKAGES ===== //
 import com.loanmanagement.api.dto.*;
 
-import java.util.List;
 
+// IMPORT JAVA LIBRARY ===== //
+import java.util.List;
+import java.math.BigDecimal;
+
+
+// MAIN INTERFACE ===== //
 public interface PaymentRepository {
 
     // GET METHODS ===== //
@@ -23,4 +28,7 @@ public interface PaymentRepository {
 
     // DELETE METHODS ===== //
     Integer deletePayment(Integer paymentId);
+
+    // OTHER METHODS ===== //
+    BigDecimal getPaymentSumByLoan(Integer loanId);
 }

@@ -16,6 +16,7 @@ import java.sql.Statement;
 // IMPORT JAVA LIBRARY ===== //
 import java.util.ArrayList;
 import java.util.List;
+import java.math.BigDecimal;
 
 
 // IMPORT SPRING LIBRARY ===== //
@@ -198,5 +199,23 @@ public class PaymentRepositoryImp implements PaymentRepository {
                 """;
 
         return jdbcTemplate.update(sql, paymentId);
+    }
+
+    @Override
+    public BigDecimal getPaymentSumByLoan(Integer loanId) {
+
+        String sql = """
+                SELECT COALESCE(SUM(p.paymentAmount), 0)
+                FROM payments
+                WHERE paymentLoanID = ?
+                """;
+
+        BigDecimal paymentSum = jdbcTemplate.queryForObject(
+                sql,
+                BigDecimal.class,
+                loanId
+        );
+
+        return paymentSum;
     }
 }
