@@ -40,7 +40,7 @@ public class LoanRepositoryImp implements LoanRepository {
     @Override
     public List<LoanResponse> getAllLoans() {
 
-        String sql = "SELECT * FROM borrowers";
+        String sql = "SELECT * FROM loans";
 
         List<LoanResponse> allLoans = jdbcTemplate.query(
                 sql,
