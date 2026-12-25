@@ -37,6 +37,9 @@ public interface BorrowerRepository {
     // DELETE METHODS ===== //
     Integer deleteBorrower(Integer borrowerId);
 
+    // CUSTOMIZED METHODS ===== //
+    String getBorrowerStatusById(Integer borrowerId);
+
     // OTHER METHODS ===== // Note: Use @Transactional for "commit" and "rollback" features.
     //Integer insertChangeSet(Integer borrowerID, String modifier);
     //Integer insertAuditLog(BorrowerPatchRequest borrowerRequest, Integer changeSetID);

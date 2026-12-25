@@ -7,10 +7,12 @@ import com.loanmanagement.api.dto.*;
 
 // IMPORT JAVA LIBRARY ===== //
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 
 // IMPORT SPRING LIBRARY ===== //
+import com.loanmanagement.api.repository.BorrowerRepository;
 import com.loanmanagement.api.repository.LoanRepository;
 import com.loanmanagement.api.repository.PaymentRepository;
 import org.springframework.dao.EmptyResultDataAccessException;
@@ -26,13 +28,15 @@ public class PaymentServiceImp implements PaymentService {
 
     // VARIABLES ===== //
     private final PaymentRepository paymentRepository;
+    private final BorrowerRepository borrowerRepository;
     private final LoanRepository loanRepository;
 
 
     // CONSTRUCTOR ===== //
-    public PaymentServiceImp(PaymentRepository paymentRepository, LoanRepository loanRepository) {
+    public PaymentServiceImp(PaymentRepository paymentRepository, BorrowerRepository borrowerRepository, LoanRepository loanRepository) {
 
         this.paymentRepository = paymentRepository;
+        this.borrowerRepository = borrowerRepository;
         this.loanRepository = loanRepository;
     }
 
@@ -65,7 +69,7 @@ public class PaymentServiceImp implements PaymentService {
 
         if (loanResponse == null) {
 
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Loan ID " + loanId + " not found for payment..");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Loan ID " + loanId + " not found for payment.");
         }
 
         String loanStatus = loanResponse.getLoanStatus();
@@ -90,6 +94,43 @@ public class PaymentServiceImp implements PaymentService {
             loanPatched.setLoanStatus("FULLY PAID");
 
             loanRepository.patchLoan(loanPatched, loanId);
+        }
+
+        BorrowerResponse borrower = borrowerRepository.getBorrowerById(loanResponse.getLoanBorrowerId());
+        List<LoanResponse> allLoansByBorrower = borrowerRepository.getAllLoansByBorrower(loanResponse.getLoanBorrowerId());
+
+        if (borrower.getBorrowerStatus().equals("ACTIVE")) {
+
+            boolean changeStatus = true;
+
+            for (LoanResponse loan : allLoansByBorrower) {
+
+                if (!loan.getLoanStatus().equals("FULLY PAID")) {
+
+                    changeStatus = false;
+                    break;
+                }
+            }
+
+            if (changeStatus) {
+
+                BorrowerPatchRequest borrowerRequest = new BorrowerPatchRequest();
+                borrowerRequest.setBorrowerStatus("INACTIVE");
+
+                borrowerRepository.patchBorrower(borrowerRequest, borrower.getBorrowerId());
+            }
+        } else if (borrower.getBorrowerStatus().equals("INACTIVE")) {
+
+            for (LoanResponse loan : allLoansByBorrower) {
+
+                if (!loan.getLoanStatus().equals("FULLY PAID")) {
+
+                    BorrowerPatchRequest borrowerRequest = new BorrowerPatchRequest();
+                    borrowerRequest.setBorrowerStatus("ACTIVE");
+
+                    borrowerRepository.patchBorrower(borrowerRequest, borrower.getBorrowerId());
+                }
+            }
         }
 
         return paymentRepository.getPaymentById(paymentInserted);

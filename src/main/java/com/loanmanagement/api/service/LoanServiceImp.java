@@ -3,6 +3,7 @@ package com.loanmanagement.api.service;
 
 // IMPORT PACKAGES ===== //
 import com.loanmanagement.api.dto.*;
+import com.loanmanagement.api.repository.BorrowerRepository;
 import com.loanmanagement.api.repository.LoanRepository;
 import com.loanmanagement.api.repository.PaymentRepository;
 import com.loanmanagement.api.management.LoanCalculator;
@@ -16,6 +17,7 @@ import java.util.List;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 
@@ -24,6 +26,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class LoanServiceImp implements LoanService {
 
     // VARIABLES ===== //
+    private final BorrowerRepository borrowerRepository;
     private final LoanRepository loanRepository;
     private final PaymentRepository paymentRepository;
 
@@ -31,8 +34,9 @@ public class LoanServiceImp implements LoanService {
 
 
     // CONSTRUCTOR ===== //
-    public LoanServiceImp(LoanRepository loanRepository, PaymentRepository paymentRepository) {
+    public LoanServiceImp(BorrowerRepository borrowerRepository, LoanRepository loanRepository, PaymentRepository paymentRepository) {
 
+        this.borrowerRepository = borrowerRepository;
         this.loanRepository = loanRepository;
         this.paymentRepository = paymentRepository;
     }
@@ -89,10 +93,16 @@ public class LoanServiceImp implements LoanService {
         }
     }
 
+    @Transactional
     @Override
     public LoanResponse insertLoan(LoanPostRequest loanRequest) {
 
         Integer loanInserted = loanRepository.insertLoan(loanRequest);
+
+        BorrowerPatchRequest borrowerRequest = new BorrowerPatchRequest();
+        borrowerRequest.setBorrowerStatus("ACTIVE");
+
+        borrowerRepository.patchBorrower(borrowerRequest, loanRequest.getLoanBorrowerId());
 
         LoanResponse loan = loanRepository.getLoanById(loanInserted);
 

@@ -280,7 +280,7 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                 sql,
                 borrowerRequest.getBorrowerName(),
                 Date.valueOf(borrowerRequest.getBorrowerBirthday()),
-                borrowerRequest.getBorrowerGender(),
+                String.valueOf(borrowerRequest.getBorrowerGender()),
                 borrowerRequest.getBorrowerAddress(),
                 borrowerRequest.getBorrowerPhoneNo(),
                 borrowerRequest.getBorrowerEmailAddress(),
@@ -309,7 +309,7 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
         if (borrowerRequest.getBorrowerGender() != null) {
 
             chosenFields.add("borrowerGender = ?");
-            valuesParameters.add(borrowerRequest.getBorrowerGender());
+            valuesParameters.add(String.valueOf(borrowerRequest.getBorrowerGender()));
         }
 
         if (borrowerRequest.getBorrowerAddress() != null) {
@@ -364,5 +364,24 @@ public class BorrowerRepositoryImp implements BorrowerRepository {
                 """;
 
         return jdbcTemplate.update(sql, borrowerId);
+    }
+
+    @Override
+    public String getBorrowerStatusById(Integer borrowerId) {
+
+        String sql = """
+                SELECT borrowerStatus
+                FROM borrowers
+                WHERE borrowerId = ?
+                """;
+
+        return jdbcTemplate.queryForObject(
+                sql,
+                (rs, rowNum) -> {
+
+                    return rs.getString("borrowerStatus");
+                },
+                borrowerId
+        );
     }
 }

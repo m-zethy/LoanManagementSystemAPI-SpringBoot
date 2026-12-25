@@ -29,4 +29,6 @@ public interface LoanRepository {
 
     // DELETE METHODS ===== //
     Integer deleteLoan(Integer loanId);
+
+    // CUSTOMIZED METHODS ===== //
 }
