@@ -79,7 +79,7 @@ public class PaymentServiceImp implements PaymentService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Cannot accept payment for a " + loanStatus.toLowerCase() + " loan.");
         }
 
-        BigDecimal outstandingBalance = loanResponse.getLoanOutstandingBalance();
+        BigDecimal outstandingBalance = loanResponse.getLoanOutstandingBalance() == null ? BigDecimal.ZERO : loanResponse.getLoanOutstandingBalance();
 
         if (outstandingBalance.compareTo(paymentRequest.getPaymentAmount()) > 0) {
 

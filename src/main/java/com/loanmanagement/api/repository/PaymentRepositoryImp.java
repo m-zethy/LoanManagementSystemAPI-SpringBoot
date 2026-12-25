@@ -206,8 +206,8 @@ public class PaymentRepositoryImp implements PaymentRepository {
 
         String sql = """
                 SELECT COALESCE(SUM(p.paymentAmount), 0)
-                FROM payments
-                WHERE paymentLoanID = ?
+                FROM payments AS p
+                WHERE p.paymentLoanID = ?
                 """;
 
         BigDecimal paymentSum = jdbcTemplate.queryForObject(

@@ -6,6 +6,7 @@ import com.loanmanagement.api.dto.*;
 
 
 // IMPORT JAVA LIBARARY ===== //
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,7 +67,7 @@ public class LoanRepositoryImp implements LoanRepository {
     @Override
     public LoanResponse getLoanById(Integer loanId) {
 
-        String sql = "SELECT * FROM borrowers WHERE borrowerID = ?";
+        String sql = "SELECT * FROM loans WHERE loanID = ?";
 
         LoanResponse loan = jdbcTemplate.queryForObject(
                 sql,
@@ -152,14 +153,14 @@ public class LoanRepositoryImp implements LoanRepository {
     public Integer insertLoan(LoanPostRequest loanRequest) {
 
         String sql = """
-                INSERT INTO loans(
-                    loanBorrowerId,
-                    loanPrincipalAmount,
-                    loanInterestType,
-                    loanInterestRate,
-                    loanNumberInYears
-                ) VALUES (?, ?, ?, ?, ?)
-                """;
+            INSERT INTO loans(
+                loanBorrowerID,
+                loanPrincipalAmount,
+                loanInterestType,
+                loanInterestRate,
+                loanNumberInYears
+            ) VALUES (?, ?, ?, ?, ?)
+            """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -177,9 +178,16 @@ public class LoanRepositoryImp implements LoanRepository {
             pstmt.setBigDecimal(5, loanRequest.getLoanNumberInYears());
 
             return pstmt;
+
         }, keyHolder);
 
-        return keyHolder.getKey().intValue();
+        Number generatedKey = keyHolder.getKey();
+
+        if (generatedKey == null) {
+            throw new IllegalStateException("Failed to retrieve generated loan ID.");
+        }
+
+        return generatedKey.intValue();
     }
 
     @Override

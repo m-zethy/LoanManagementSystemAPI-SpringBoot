@@ -13,9 +13,11 @@ public class LoanCalculator {
     public BigDecimal calculateAccumulatedInterest(
             BigDecimal principalAmount,
             String interestType,
-            BigDecimal annualInterestRate_Decimal,
+            BigDecimal annualInterestRate,
             BigDecimal numberOfYears
     ) {
+
+        BigDecimal annualInterestRate_Decimal = annualInterestRate.divide(new BigDecimal("100"));
 
         switch (interestType) {
 
@@ -33,9 +35,11 @@ public class LoanCalculator {
     public BigDecimal calculateFutureValue(
             BigDecimal principalAmount,
             String interestType,
-            BigDecimal annualInterestRate_Decimal,
+            BigDecimal annualInterestRate,
             BigDecimal numberOfYears
     ) {
+
+        BigDecimal annualInterestRate_Decimal = annualInterestRate.divide(new BigDecimal("100"));
 
         switch (interestType) {
 
@@ -107,12 +111,13 @@ public class LoanCalculator {
     public BigDecimal calculateOutstandingBalance(
             BigDecimal principalAmount,
             String interestType,
-            BigDecimal annualInterestRate_Decimal,
+            BigDecimal annualInterestRate,
             BigDecimal numberOfYears,
             BigDecimal paymentSum
     ) {
 
-        BigDecimal futureValue = calculateFutureValue(principalAmount, interestType, annualInterestRate_Decimal, numberOfYears);
+
+        BigDecimal futureValue = calculateFutureValue(principalAmount, interestType, annualInterestRate, numberOfYears);
 
         return futureValue.subtract(paymentSum);
     }
