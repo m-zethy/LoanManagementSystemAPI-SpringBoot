@@ -268,7 +268,7 @@ public class LoanRepositoryImp implements LoanRepository {
         String placeholder = String.join(", ", chosenFields);
 
         String sql = """
-                UPDATES loans
+                UPDATE loans
                 SET %s
                 WHERE loanID = ?
                 """.formatted(placeholder);

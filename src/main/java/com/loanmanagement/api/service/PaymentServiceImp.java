@@ -29,15 +29,15 @@ public class PaymentServiceImp implements PaymentService {
     // VARIABLES ===== //
     private final PaymentRepository paymentRepository;
     private final BorrowerRepository borrowerRepository;
-    private final LoanRepository loanRepository;
+    private final LoanService loanService;
 
 
     // CONSTRUCTOR ===== //
-    public PaymentServiceImp(PaymentRepository paymentRepository, BorrowerRepository borrowerRepository, LoanRepository loanRepository) {
+    public PaymentServiceImp(PaymentRepository paymentRepository, BorrowerRepository borrowerRepository, LoanService loanService) {
 
         this.paymentRepository = paymentRepository;
         this.borrowerRepository = borrowerRepository;
-        this.loanRepository = loanRepository;
+        this.loanService = loanService;
     }
 
 
@@ -64,28 +64,30 @@ public class PaymentServiceImp implements PaymentService {
     @Override
     public PaymentResponse insertPayment(PaymentPostRequest paymentRequest) {
 
+        System.out.println("STARTING PAYMENT");
+
         Integer loanId = paymentRequest.getPaymentLoanId();
-        LoanResponse loanResponse = loanRepository.getLoanById(loanId);
+        LoanResponse loanResponse = loanService.getLoanById(loanId);
 
         if (loanResponse == null) {
 
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Loan ID " + loanId + " not found for payment.");
         }
-
+        System.out.println("SECTION A");
         String loanStatus = loanResponse.getLoanStatus();
 
         if (!loanStatus.equals("ACTIVE")) {
 
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Cannot accept payment for a " + loanStatus.toLowerCase() + " loan.");
         }
-
+        System.out.println("SECTION B");
         BigDecimal outstandingBalance = loanResponse.getLoanOutstandingBalance() == null ? BigDecimal.ZERO : loanResponse.getLoanOutstandingBalance();
-
-        if (outstandingBalance.compareTo(paymentRequest.getPaymentAmount()) > 0) {
-
+        System.out.println("OUtstandingBalance = " + outstandingBalance);
+        if (outstandingBalance.compareTo(paymentRequest.getPaymentAmount()) < 0) {
+            System.out.println("EXCEEDED");
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment amount cannot exceed the outstanding balance.");
         }
-
+        System.out.println("SECTION C");
         Integer paymentInserted = paymentRepository.insertPayment(paymentRequest);
 
         if (outstandingBalance.compareTo(paymentRequest.getPaymentAmount()) == 0) {
@@ -93,9 +95,9 @@ public class PaymentServiceImp implements PaymentService {
             LoanPatchRequest loanPatched = new LoanPatchRequest();
             loanPatched.setLoanStatus("FULLY PAID");
 
-            loanRepository.patchLoan(loanPatched, loanId);
+            loanService.patchLoan(loanPatched, loanId);
         }
-
+        System.out.println("SECTION D");
         BorrowerResponse borrower = borrowerRepository.getBorrowerById(loanResponse.getLoanBorrowerId());
         List<LoanResponse> allLoansByBorrower = borrowerRepository.getAllLoansByBorrower(loanResponse.getLoanBorrowerId());
 
@@ -129,6 +131,7 @@ public class PaymentServiceImp implements PaymentService {
                     borrowerRequest.setBorrowerStatus("ACTIVE");
 
                     borrowerRepository.patchBorrower(borrowerRequest, borrower.getBorrowerId());
+                    break;
                 }
             }
         }
