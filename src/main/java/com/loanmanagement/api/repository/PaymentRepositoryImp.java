@@ -127,7 +127,7 @@ public class PaymentRepositoryImp implements PaymentRepository {
                     paymentLoanID = ?,
                     paymentAmount = ?,
                     paymentMethod = ?,
-                    paymentLatest = CURRENT_TIMESTAMP
+                    paymentLatestUpdate = CURRENT_TIMESTAMP
                 WHERE paymentID = ?    
                 """;
 

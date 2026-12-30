@@ -199,7 +199,7 @@ public class LoanRepositoryImp implements LoanRepository {
                     loanPrincipalAmount = ?,
                     loanInterestType = ?,
                     loanInterestRate = ?,
-                    loanNumberInYears = ?
+                    loanNumberInYears = ?,
                     loanLatestUpdate = CURRENT_TIMESTAMP
                 WHERE loanID = ?                        
                 """;
@@ -247,7 +247,7 @@ public class LoanRepositoryImp implements LoanRepository {
 
         if (loanRequest.getLoanNumberInYears() != null) {
 
-            chosenFields.add("loanNumberInYears");
+            chosenFields.add("loanNumberInYears = ?");
             valuesParameters.add(loanRequest.getLoanNumberInYears());
         }
 

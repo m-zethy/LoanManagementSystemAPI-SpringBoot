@@ -34,7 +34,7 @@ public class LoanPatchRequest {
     @Digits(integer = 5, fraction = 2, message = "Year of accumulation has a maximum of 5 digit integers and 2 digit decimals.")
     private BigDecimal loanNumberInYears;
 
-    @Pattern(regexp = "ACTIVE|INACTIVE|FULLY PAID", message = "Loan status must be \"ACTIVE\", \"INACTIVE\", or \"FULLY PAID\".")
+    @Pattern(regexp = "ACTIVE|PENDING|FULLY PAID", message = "Loan status must be \"ACTIVE\", \"PENDING\", or \"FULLY PAID\".")
     private String loanStatus;
 
     public LoanPatchRequest() {}
